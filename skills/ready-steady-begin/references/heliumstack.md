@@ -12,7 +12,7 @@ not this page.
 | Layer | Choice | Test runner |
 |---|---|---|
 | Mobile | React Native + Expo | Jest + React Native Testing Library |
-| Web | React + Vite, single-page app | Vitest |
+| Web | React Router + Vite | Vitest |
 | API | FastAPI | pytest |
 | Database | MySQL, schema changed only through Alembic revisions | pytest against a real MySQL |
 | Runtime | Docker + compose | — |
