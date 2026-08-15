@@ -6,11 +6,11 @@ description: Interview the user about a new issue, then write issues/<NNN>_<slug
 # Add issue
 
 You are creating a **new** issue file in `issues/`. This is the producer side of the pipeline
-— `/fix-issues` later consumes what you write here. Do not fix anything in this skill; you are
+— `/he:fix-issues` later consumes what you write here. Do not fix anything in this skill; you are
 only interviewing, documenting, and filing.
 
 If `issues/__issue_tracker.md` doesn't exist, this repo hasn't been set up yet — tell the user
-to run `/ready-steady-begin` first, and stop.
+to run `/he:ready-steady-begin` first, and stop.
 
 ## 1. Interview the user — relentlessly, one question at a time
 
@@ -85,7 +85,7 @@ judgment call from the user before an agent should act — otherwise omit it>
 3. <any refactor step, and what stays covered>
 ```
 
-Keep it concrete. This file is what a future `/fix-issues` run reads cold, without this
+Keep it concrete. This file is what a future `/he:fix-issues` run reads cold, without this
 conversation's context — if it would have to guess at anything, it isn't finished.
 
 Do not add a status field. The tracker owns status; a copy here is a second truth that drifts.
@@ -107,6 +107,6 @@ what the issue is in the commit message. **Do not add a co-author.**
 ## 7. Stop here
 
 Do not begin fixing the issue. Tell the user the issue file name, and that running
-`/fix-issues` later will pick it up.
+`/he:fix-issues` later will pick it up.
 
 $ARGUMENTS

@@ -23,7 +23,7 @@ If the user's message already names an issue, skip the list and go straight to r
 issue's file.
 
 If `issues/__issue_tracker.md` doesn't exist, this repo hasn't been set up yet — tell the user
-to run `/ready-steady-begin` first, and stop.
+to run `/he:ready-steady-begin` first, and stop.
 
 ## Closing out
 

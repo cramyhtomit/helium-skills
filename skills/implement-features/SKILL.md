@@ -23,7 +23,7 @@ If the user's message already names a feature, skip the list and go straight to 
 feature's file.
 
 If `features/__features_tracker.md` doesn't exist, this repo hasn't been set up yet — tell the
-user to run `/ready-steady-begin` first, and stop.
+user to run `/he:ready-steady-begin` first, and stop.
 
 ## When the plan turns out to be wrong
 

@@ -66,7 +66,7 @@ getting it wrong would cause a real mistake; leave it out otherwise.
 
 ## Where it comes from
 
-`/ready-steady-begin` seeds this file during its scan of an existing codebase, from the nouns
+`/he:ready-steady-begin` seeds this file during its scan of an existing codebase, from the nouns
 the code actually keeps using. That first draft is a proposal — it was written by reading code,
 not by knowing the business — so walk the user through it and let them correct it. Their
 corrections are the valuable part.

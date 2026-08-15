@@ -24,9 +24,13 @@ spell things out rather than compressing everything into dense technical sentenc
 ```
 skills/<name>/SKILL.md          one skill each; frontmatter name + description
 skills/<name>/references/       detail loaded only when that skill needs it
-.claude-plugin/                 plugin.json + marketplace.json  (not built yet)
+.claude-plugin/                 plugin.json + marketplace.json
 issues/ features/               this repo's own tracked work
+project-language.md             this repo's glossary
 ```
+
+[project-language.md](project-language.md) defines this project's own nouns — *item*, *tracker*,
+*producer*, *consumer*, *guard*. Read it before arguing about what to call something.
 
 `skills/ready-steady-begin/references/` holds the shared source of truth for the whole
 workflow — file naming, timestamps, the two tracker templates, the CLAUDE.md house style, and
@@ -34,12 +38,34 @@ the audit checklist. Other skills point at it rather than restating it.
 
 ## Distribution
 
-Installed as a plugin named **`he`**, so skills are invoked as `/he:add-issue`,
-`/he:fix-issues`, and so on. Auto-firing skills (`tracker-conventions` and the guards) are
-never typed — they load themselves from their `description`.
+Published from `cramyhtomit/helium-skills` as a marketplace named **`helium-skills`** holding
+one plugin named **`he`**:
+
+```
+/plugin marketplace add cramyhtomit/helium-skills
+/plugin install he@helium-skills
+```
+
+Skills are then invoked as `/he:add-issue`, `/he:fix-issues`, and so on. Auto-firing skills
+(`tracker-conventions` and the two guards) are never typed — they load themselves from their
+`description`.
+
+`marketplace.json` sets the plugin's `source` to `./`, so the repo root *is* the plugin. Adding
+a skill means adding `skills/<name>/SKILL.md` and nothing else — there is no manifest list to
+keep in sync, deliberately. Validate before pushing:
+
+```bash
+claude plugin validate .          # manifests
+claude plugin validate ./skills   # every SKILL.md
+```
+
+`validate` warns that a root `CLAUDE.md` is not shipped as plugin context. That is correct and
+expected: this file is *this repo's* memory, not something installers should receive.
 
 During development the skills are also symlinked into `~/.claude/skills/`, which is why hard
-rule 1 exists.
+rule 1 exists. Symlinked skills carry **no** `he:` prefix — the same skill is `/he:add-issue`
+installed and `/add-issue` symlinked. Skill bodies are written with the prefix, because that is
+what everyone who installs this gets.
 
 ```bash
 for s in skills/*/; do ln -sfn "$PWD/$s" ~/.claude/skills/; done
@@ -107,6 +133,10 @@ can grow into a set of stack templates later.
 the suggested answer, never the assumed one — the confirmed answers get written into that
 project's own `CLAUDE.md`.
 
+The table above is the index. What each layer implies, and how to use it in the interview, live
+in [references/heliumstack.md](skills/ready-steady-begin/references/heliumstack.md) — keep that
+detail there, not here.
+
 ## Testing stance
 
 Backend work is test-first, always: a failing pytest before the fix or the feature. Frontend
@@ -115,16 +145,11 @@ visual the item carries an honest verification plan instead of a pretend test.
 
 ## Not built yet
 
-The current seven skills cover file → work → close out, plus the project glossary. These are
-the agreed gaps:
+The eleven skills now cover the whole loop — bootstrap → file → work → review → deploy — and the
+plugin is installable. Remaining work is tracked in this repo's own `features/` and `issues/`
+rather than listed here, so this section does not have to be kept in sync with a tracker that
+already exists.
 
-| Planned | Kind | Job |
-|---|---|---|
-| `.claude-plugin/plugin.json` + `marketplace.json` | manifest | Make the plugin installable |
-| `/he:deploy` | command | Interview and record a project's deploy recipe the first time, then run it, verify health, and roll back |
-| `/he:review-branch` | command | Pre-merge review gate, since this workflow never auto-merges |
-| `db-migration-guard` | auto-fires | Catch unsafe Alembic work — editing an applied revision, an unreviewed autogenerate diff, a downgrade that isn't real |
-| `api-contract-guard` | auto-fires | Catch FastAPI route changes that break the Expo or Vite clients |
-| `references/heliumstack.md` | reference | The stack detail `/he:ready-steady-begin` offers |
-
-Open question: the GitHub owner/repo this marketplace will be published under is not decided yet.
+The one gap worth naming in the index, because it shapes how `/he:deploy` is written: **deploys
+are manual.** `/he:deploy` runs a recorded recipe from a laptop. GitHub Actions is wanted and not
+built, which is why the recipe file carries its own deploy log instead of reading one from CI.

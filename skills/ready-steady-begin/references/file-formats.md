@@ -1,8 +1,8 @@
 # File formats and naming
 
 The single source of truth for how issue and feature files are named, numbered, and structured.
-`/add-issue`, `/add-feature`, and `/ready-steady-begin`'s seeding step all write files that must
-match this exactly, because `/fix-issues` and `/implement-features` read them cold.
+`/he:add-issue`, `/he:add-feature`, and `/he:ready-steady-begin`'s seeding step all write files that must
+match this exactly, because `/he:fix-issues` and `/he:implement-features` read them cold.
 
 ## Naming — a number, and it never changes
 

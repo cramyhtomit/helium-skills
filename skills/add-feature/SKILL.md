@@ -6,11 +6,11 @@ description: Interview the user about a new feature, then write features/<NNN>_<
 # Add feature
 
 You are creating a **new** feature plan file in `features/`. This is the producer side of the
-pipeline — `/implement-features` later consumes what you write here. Do not implement anything
+pipeline — `/he:implement-features` later consumes what you write here. Do not implement anything
 in this skill; you are only interviewing, planning, and filing.
 
 If `features/__features_tracker.md` doesn't exist, this repo hasn't been set up yet — tell the
-user to run `/ready-steady-begin` first, and stop.
+user to run `/he:ready-steady-begin` first, and stop.
 
 ## 1. Interview the user — relentlessly, one question at a time
 
@@ -75,7 +75,7 @@ Slug the feature title into `<feature-slug>` (kebab-case, matching existing file
 3. <any refactor step, and what stays covered>
 ```
 
-Keep it concrete. This file is what a future `/implement-features` run reads cold, without
+Keep it concrete. This file is what a future `/he:implement-features` run reads cold, without
 this conversation's context — if it would have to guess at anything, it isn't finished.
 
 Do not add a status field. The tracker owns status; a copy here is a second truth that drifts.
@@ -97,6 +97,6 @@ feature is in the commit message. **Do not add a co-author.**
 ## 7. Stop here
 
 Do not begin implementing the feature. Tell the user the plan file and branch name, and that
-running `/implement-features` later will pick it up.
+running `/he:implement-features` later will pick it up.
 
 $ARGUMENTS

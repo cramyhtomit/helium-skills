@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "helium-skills",
+  "description": "Marc Timothy Ronquillo's software development life cycle skills for Claude Code.",
+  "owner": {
+    "name": "Marc Timothy Ronquillo",
+    "email": "marctimothyronquillo@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "he",
+      "source": "./",
+      "description": "A full software development life cycle in skills: bootstrap a repo, file work as issues and features, build it test-first, review the branch, deploy it. Work is tracked in the repo itself as markdown, with no external tracker.",
+      "author": {
+        "name": "Marc Timothy Ronquillo"
+      },
+      "category": "workflow",
+      "homepage": "https://github.com/cramyhtomit/helium-skills"
+    }
+  ]
+}
