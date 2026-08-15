@@ -1,6 +1,6 @@
 ---
 name: implement-features
-description: Work a feature from features/__features_tracker.md — pick it with the user, build it, then rename the file, append a Resolution section, and update the tracker. Use when the user wants to build, implement, or ship a planned feature.
+description: Work a feature from features/__features_tracker.md — pick it with the user, build it, then append a Resolution section and update the tracker row. Use when the user wants to build, implement, or ship a planned feature.
 ---
 
 # Implement features
@@ -15,9 +15,9 @@ Follow its "Instructions for agents working a feature" section exactly, in order
    yourself.**
 2. Once chosen, read that feature's full `.md` file before doing anything else. Follow its
    `## TDD Approach (Red-Green)` section as written — the failing test comes first.
-3. Follow the rest of the tracker's instructions — branch first, build, rename the file on
-   resolution (with a fresh timestamp), append a `## Resolution` section, update the tracker
-   table's status and reference link, commit with no co-author.
+3. Follow the rest of the tracker's instructions — branch first, build, append a `## Resolution`
+   section to the feature file, update the tracker row's status and `Built` date, commit with no
+   co-author.
 
 If the user's message already names a feature, skip the list and go straight to reading that
 feature's file.
@@ -38,16 +38,15 @@ merge; check what has landed since the `## Date Planned` timestamp.
 
 ## Closing out
 
-Two failure modes are worth guarding against specifically, because both leave the tracker
-lying to the next agent:
-
-- **The rename and the tracker row must move together.** A row pointing at a filename that no
-  longer exists is the most common way this workflow breaks. Get the resolution timestamp from
-  `date "+%Y-%m-%d_%H-%M"`, and use the matching `date "+%B %-d, %Y - %H:%M"` inside the
-  `## Resolution` section.
-- **Pick the prefix honestly.** `built_` means it shipped. If it was scoped down into another
-  feature, merged, or superseded, that's `amended_` with an explanation. If it's a deliberate
-  no, that's `wontbuild_`.
+- **The feature file keeps its name.** `<NNN>_<slug>.md` is permanent — assigned at filing,
+  never renamed. Everything that changes on resolution changes in the tracker table.
+- **The `## Resolution` section and the tracker row land in the same commit.** A row still
+  reading `Planned` next to a file that describes its own shipped implementation is how the
+  tracker starts lying to the next agent. Get the moment from `date "+%B %-d, %Y - %H:%M"` and
+  write it in both places.
+- **Pick the status honestly.** `Built` means it shipped. If it was scoped down into another
+  feature, merged, or superseded, that's `Amended` with an explanation. If it's a deliberate no,
+  that's `Won't Build`.
 
 Scope discovered along the way gets filed as its own feature or issue, not folded in silently.
 Note the spin-off in the `## Resolution` section.

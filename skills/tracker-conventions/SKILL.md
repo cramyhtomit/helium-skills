@@ -56,15 +56,15 @@ why it happened, it needs a tracker entry. When unsure, ask rather than assuming
 When you finish an item, the tracker's own "Instructions for agents" section governs — read
 it, don't work from memory. The parts most often missed:
 
-- Rename the file with its status prefix (`fixed_`/`amended_`/`wontfix_`,
-  `built_`/`amended_`/`wontbuild_`) **and** a fresh timestamp from
-  `date "+%Y-%m-%d_%H-%M"` — the resolution time replaces the filing time in the filename.
-- Append a `## Resolution` section: what changed, why, and the date resolved in full
-  `Month D, YYYY - HH:MM` form.
-- Update the tracker row's **Status** and repoint its **Reference** link at the renamed file.
+- **The file keeps its name.** `<NNN>_<slug>.md` is permanent. Never rename an item file to
+  mark it done — that is what the tracker's status column is for, and a renamed file merged
+  from a worktree comes back as a second copy of itself.
+- Append a `## Resolution` section: what changed, why, and `**Resolved:**` with the full
+  `Month D, YYYY - HH:MM` from `date "+%B %-d, %Y - %H:%M"`.
+- Update the tracker row's **Status** and its resolved-date column with the same moment.
 
-The rename and the tracker row must land together. A row pointing at a filename that no longer
-exists is the most common way this workflow breaks.
+The `## Resolution` section and the tracker row must land in the same commit. A row still
+reading `Pending` beside a file that describes its own fix is how the tracker starts lying.
 
 Anything you discover that isn't the item you're working gets filed separately, not folded in
 silently.

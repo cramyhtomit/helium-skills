@@ -6,11 +6,12 @@ description: Bootstrap a repository for the issue/feature tracker workflow — s
 # Ready, Steady, Begin
 
 Set a repository up so the rest of the workflow (`/add-issue`, `/fix-issues`, `/add-feature`,
-`/implement-features`) has somewhere to write. You produce three things:
+`/implement-features`) has somewhere to write. You produce four things:
 
 1. `CLAUDE.md` — project memory, written as an index.
-2. `issues/` — with `__issue_tracker.md`.
-3. `features/` — with `__features_tracker.md`.
+2. `project-language.md` — the glossary of this project's own nouns.
+3. `issues/` — with `__issue_tracker.md`.
+4. `features/` — with `__features_tracker.md`.
 
 This runs **once** per repository. Everything after it is incremental.
 
@@ -23,7 +24,7 @@ Before writing anything, establish where you are and what already exists:
 ```bash
 pwd && ls -la
 git rev-parse --is-inside-work-tree 2>/dev/null || echo "NOT A GIT REPO"
-ls CLAUDE.md issues features 2>/dev/null
+ls CLAUDE.md project-language.md issues features 2>/dev/null
 ```
 
 - **Not a git repo?** Stop and ask whether to `git init`. The whole workflow branches before
@@ -78,7 +79,22 @@ including the git workflow.
 Keep it short. `CLAUDE.md` is loaded into every session in this repo; anything that isn't
 worth paying for on every single turn belongs in a linked file instead.
 
-## 5. Create the trackers
+Link `project-language.md` from it in one line rather than inlining the glossary.
+
+## 5. Write project-language.md
+
+Invoke the `project-language` skill and follow its format. Seed the glossary from the domain
+vocabulary found in step 3 — the nouns the code keeps using, not general programming concepts.
+
+On a greenfield repo there is nothing to seed from, so interview instead: ask what this project
+is about and what its two or three central nouns are. A file with three sharp terms is a real
+start; a file with none is a file nobody will remember to create later.
+
+**Walk the user through every term before moving on.** This draft was written by reading code,
+not by knowing the business, so some of it will be subtly wrong. Their corrections are the
+whole value of this step.
+
+## 6. Create the trackers
 
 Make both directories and copy the templates in verbatim:
 
@@ -99,7 +115,7 @@ The one thing worth adding, in an existing codebase: if the repo has a conventio
 instructions would otherwise contradict — a required PR flow, a protected branch, a commit
 trailer — note it under `Notes` rather than editing the numbered instructions.
 
-## 6. Seed the issue tracker from the scan (existing codebase only)
+## 7. Seed the issue tracker from the scan (existing codebase only)
 
 An adopted codebase already has issues — they just haven't been filed. Sweep for them, then
 file the real ones.
@@ -117,12 +133,12 @@ Two hard constraints:
 
 For each approved finding, write an issue file exactly as `/add-issue` would — same sections,
 same naming, same tracker row (see [references/file-formats.md](references/file-formats.md)).
-A single sweep shares one timestamp across all its files; that's expected and makes the
-bootstrap batch obvious later.
+Number them `001`, `002`, … in the order you file them. A single sweep shares one filing date
+across all its files; that's expected and makes the bootstrap batch obvious later.
 
 Features are **not** seeded. Nothing is planned yet on day one.
 
-## 7. Commit and report
+## 8. Commit and report
 
 Commit the whole bootstrap together on the branch from step 1. Describe what was set up.
 **Do not add a co-author** — this workflow's commits carry no `Co-Authored-By` trailer.
@@ -132,6 +148,7 @@ Then tell the user, concretely:
 - Which path you took, and what you created.
 - The hard rules you extracted, so they can correct any you got wrong — this is the part most
   worth their attention.
+- The terms in `project-language.md`, if you didn't already walk them through it.
 - How many issues you filed, if any.
 - What to run next: `/add-issue` or `/add-feature` to file work, `/fix-issues` or
   `/implement-features` to work it.

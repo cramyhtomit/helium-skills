@@ -9,11 +9,11 @@ markdown files, with no external tracker.
 Filing work and doing work are separate runs.
 
 ```
-/ready-steady-begin      ← once per repo: CLAUDE.md, issues/, features/
+/ready-steady-begin   ← once per repo: CLAUDE.md, project-language.md, issues/, features/
 
-  /add-issue    ──────►  issues/<slug>_<TS>.md    ──────►  /fix-issues
-  /add-feature  ──────►  features/plan_<slug>_<TS>.md ──►  /implement-features
-     (producer)              (the record)                    (consumer)
+  /add-issue    ──────►  issues/<NNN>_<slug>.md    ──────►  /fix-issues
+  /add-feature  ──────►  features/<NNN>_<slug>.md  ──────►  /implement-features
+     (producer)              (the record)                     (consumer)
 ```
 
 The producer interviews you while the problem is fresh and writes a file concrete enough to
@@ -31,7 +31,7 @@ agent that never loaded any of these skills.
 
 | Command | Does |
 |---|---|
-| `/ready-steady-begin` | Bootstraps a repo: scans it, writes `CLAUDE.md` via `/init`, creates `issues/` and `features/` with trackers. On an existing codebase, also audits it and offers to file what it finds. Run once. |
+| `/ready-steady-begin` | Bootstraps a repo: scans it, writes `CLAUDE.md` via `/init`, seeds `project-language.md`, creates `issues/` and `features/` with trackers. On an existing codebase, also audits it and offers to file what it finds. Run once. |
 | `/add-issue` | Interviews you about a bug, verifies it against the code, files it. Does not fix it. |
 | `/fix-issues` | Shows open issues, you pick one, it fixes and closes it out. |
 | `/add-feature` | Interviews you about a feature, branches, files the plan. Does not build it. |
@@ -42,6 +42,7 @@ agent that never loaded any of these skills.
 | Skill | Fires when |
 |---|---|
 | `tracker-conventions` | Working in any repo containing the trackers. Enforces branch-first, no-co-author, and file-it-before-doing-it even when you didn't type a command. |
+| `project-language` | A domain term is being defined, or a vague word is doing too many jobs. Keeps `project-language.md` sharp. |
 
 ## Install
 
@@ -60,11 +61,12 @@ To remove: `rm ~/.claude/skills/<name>`.
 - **Branch before every change.** Never commit to `main`; never merge (merges are manual,
   after review).
 - **No `Co-Authored-By` trailer** on commits. Deliberate, and it overrides the default.
-- **Real timestamps, from `date`.** Every file carries the moment it was filed, in the
-  filename (`YYYY-MM-DD_HH-MM`) and in its date section (`Month D, YYYY - HH:MM`).
-- **Rename on resolution.** A resolved file gains a status prefix (`fixed_`, `amended_`,
-  `wontfix_` / `built_`, `amended_`, `wontbuild_`) and its timestamp is replaced with the
-  resolution time. The tracker row's status and link move with it.
+- **Filenames are permanent.** An item is `<NNN>_<slug>.md` from the moment it's filed and is
+  never renamed. Status and dates live in the tracker table, so a file merged back from a
+  worktree can't return as a second copy of itself under a different name.
+- **The tracker is the single source of truth** for status and dates. Item files carry no
+  status field — a copy is a second truth that drifts.
+- **Real dates, from `date`.** Filed and resolved moments, both in `Month D, YYYY - HH:MM`.
 - **Never pick the work yourself.** The user chooses which item to work.
 - **TDD.** Every issue and feature file carries a red-green section, written at filing time.
 
@@ -84,7 +86,8 @@ skills/
 ├── add-feature/SKILL.md
 ├── fix-issues/SKILL.md
 ├── implement-features/SKILL.md
-└── tracker-conventions/SKILL.md
+├── tracker-conventions/SKILL.md
+└── project-language/SKILL.md
 
 reference command/    # the original .claude/commands these were derived from
 ```

@@ -58,7 +58,9 @@ every repo, not a failed build.
    here too.
 3. **Never add a `Co-Authored-By` trailer** to a commit. Deliberate, and it overrides the
    default habit.
-4. **Timestamps come from `date`, never from memory or context.** See
+4. **An item file is never renamed.** It is `<NNN>_<slug>.md` from filing onwards, and status
+   and dates live only in the tracker table. Renaming on resolution is what produced duplicate
+   files when a worktree branch was merged back. Dates come from `date`, never from memory. See
    [references/file-formats.md](skills/ready-steady-begin/references/file-formats.md).
 5. **The two tracker templates are the workflow, not documentation about it.**
    `issue-tracker-template.md` and `features-tracker-template.md` are copied verbatim into
@@ -113,7 +115,8 @@ visual the item carries an honest verification plan instead of a pretend test.
 
 ## Not built yet
 
-The current six skills cover file → work → close out. These are the agreed gaps:
+The current seven skills cover file → work → close out, plus the project glossary. These are
+the agreed gaps:
 
 | Planned | Kind | Job |
 |---|---|---|
@@ -123,6 +126,5 @@ The current six skills cover file → work → close out. These are the agreed g
 | `db-migration-guard` | auto-fires | Catch unsafe Alembic work — editing an applied revision, an unreviewed autogenerate diff, a downgrade that isn't real |
 | `api-contract-guard` | auto-fires | Catch FastAPI route changes that break the Expo or Vite clients |
 | `references/heliumstack.md` | reference | The stack detail `/he:ready-steady-begin` offers |
-| `project-language.md` in bootstrapped repos | output | A glossary of the project's own nouns, written during the scan and linked from that repo's `CLAUDE.md`. Today the vocabulary is dropped inline into `CLAUDE.md`, which caps its size and leaves nothing maintaining it. Open: build it, or hand off to `domain-modeling` |
 
 Open question: the GitHub owner/repo this marketplace will be published under is not decided yet.

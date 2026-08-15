@@ -1,6 +1,6 @@
 ---
 name: add-feature
-description: Interview the user about a new feature, then write features/plan_<slug>_<timestamp>.md and register it in the tracker. Use when the user wants new functionality planned and filed rather than built right now.
+description: Interview the user about a new feature, then write features/<NNN>_<slug>.md and register it in the tracker. Use when the user wants new functionality planned and filed rather than built right now.
 ---
 
 # Add feature
@@ -38,22 +38,21 @@ necessarily `main` — just get a rollback checkpoint before touching anything).
 branch name derived from the feature title (e.g. `feature/<feature-slug>`) and confirm it with
 the user before creating it.
 
-## 3. Get the real timestamp
+## 3. Get the number and the date
 
-Run these — do not type a date from memory, and never leave a placeholder:
+Read the table in `features/__features_tracker.md` and take the highest `#` plus one,
+zero-padded to three digits — that's `<NNN>`. Numbers are never reused; gaps are fine.
+
+Then run this — do not type a date from memory, and never leave a placeholder:
 
 ```bash
-date "+%Y-%m-%d_%H-%M"        # <TS> for the filename
 date "+%B %-d, %Y - %H:%M"    # for "## Date Planned" and the tracker row
 ```
-
-**Hard rule:** the filename's `<TS>` and the `## Date Planned` line both carry the real moment
-the file is being filed, right now. This is not optional.
 
 ## 4. Write the plan file
 
 Slug the feature title into `<feature-slug>` (kebab-case, matching existing filenames under
-`features/` and `issues/`). Create `features/plan_<feature-slug>_<TS>.md`:
+`features/` and `issues/`). Create `features/<NNN>_<feature-slug>.md`:
 
 ```markdown
 # Feature: <Title>
@@ -63,9 +62,6 @@ Slug the feature title into `<feature-slug>` (kebab-case, matching existing file
 
 ## Purpose
 <what problem this solves, for whom, why now>
-
-## Status
-Planned
 
 ## Plan
 <the laid-out plan — what changes, where, in what order>
@@ -82,13 +78,15 @@ Planned
 Keep it concrete. This file is what a future `/implement-features` run reads cold, without
 this conversation's context — if it would have to guess at anything, it isn't finished.
 
+Do not add a status field. The tracker owns status; a copy here is a second truth that drifts.
+
 ## 5. Register it in the tracker
 
-Add a row to the table in `features/__features_tracker.md`, using the same moment from step 3
-(human-readable in the `Date` column, filename-safe in the reference link):
+Add a row to the table in `features/__features_tracker.md`. Leave the `Built` column empty — it
+gets filled in when the feature actually ships:
 
 ```
-| <Month D, YYYY - HH:MM> | <Title> | <one-line description> | [plan_<feature-slug>_<TS>.md](plan_<feature-slug>_<TS>.md) | Planned |
+| <NNN> | <Title> | <one-line description> | [<NNN>_<feature-slug>.md](<NNN>_<feature-slug>.md) | <Month D, YYYY - HH:MM> | | Planned |
 ```
 
 ## 6. Commit

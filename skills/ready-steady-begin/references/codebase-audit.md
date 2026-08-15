@@ -23,7 +23,7 @@ wrong, and say who it hurts. Search these categories:
   paint one screen.
 - **Drift** — a docstring, comment, or test that contradicts the code. Resolve which side is
   right *in the issue*; often the code is correct and the docs are stale, which makes this an
-  `amended_` issue rather than a `fixed_` one.
+  `Amended` issue rather than a `Fixed` one.
 - **Duplication** — near-identical modules that must now be maintained in parallel. Quantify
   it (how many files, how many lines, how similar) or leave it out.
 - **Test coverage** — file this only where the *consequence* is high: auth, permissions,

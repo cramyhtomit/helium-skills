@@ -3,52 +3,55 @@
 This file is the index for every issue tracked in this `issues/` directory. It exists because
 there is no external issue tracker for this repo — this file **is** the tracker.
 
+**This table is the single source of truth for an issue's status and dates.** The issue files
+themselves never carry a status. If the two ever disagree, this table wins.
+
 ## Instructions for agents working an issue
 
 1. **Ask the user which issue to work on before starting.** Don't pick one from the table
    yourself — show the list (or a summary of it) and wait for the user to choose.
-2. Read the full `.md` file for the chosen issue for details.
-3. Do the fix or amendment described in the issue.
-4. When an issue is resolved (fixed, or amended/documented per its own resolution), **rename
-   the issue file** to `<status>_<original_file_name>.md`, where `<status>` is one of:
-   - `fixed_` — the underlying code/config was changed to resolve the issue.
-   - `amended_` — the issue was resolved by updating docs/tests/comments rather than code
-     (e.g. a stale docstring corrected to match intentional code behavior).
-   - `wontfix_` — deliberately not doing this; explain why in the appended section.
-
-   **Rule, not a suggestion:** the file's `_<YYYY-MM-DD_HH-MM>` timestamp suffix must also be
-   updated at this rename to the resolution date/time — i.e. the final filename is
-   `<status>_<issue-slug>_<YYYY-MM-DD_HH-MM>.md` where the timestamp is now *now* (replacing
-   the original reported timestamp). This is safe because the file's own `## Date Reported`
-   section already preserves the original date, and the new `## Resolution` section's date
-   covers the rest.
-5. At the **bottom of the renamed file**, append a `## Resolution` section with:
+2. Read the full `.md` file for the chosen issue for details. If it carries a
+   `**Discuss with the user before implementing:**` line, settle that question before touching
+   any code.
+3. Before working an issue, branch off the current branch — do not work directly on it.
+4. Do the fix or amendment described in the issue.
+5. **Never rename an issue file.** Its `<NNN>_<slug>.md` name is permanent, assigned when the
+   issue was filed. Status lives in this table, not in the filename.
+6. At the **bottom of the issue file**, append a `## Resolution` section with:
    - What was changed (files/lines touched).
    - Why (one or two sentences).
-   - Date resolved, and any follow-ups spun out into new issue files. "Date resolved" must be
-     the full `Month D, YYYY - HH:MM` format (date alone is not enough) — matching
-     `## Date Reported`'s format.
-6. Update this tracker file's table: change the **Status** column and fix the **Reference**
-   link to point at the renamed file.
-7. Do not rename or edit an issue file you are not actively resolving.
-8. Before working an issue, branch off the current branch — do not work directly on it.
+   - `**Resolved:**` followed by the full `Month D, YYYY - HH:MM` — get it from
+     `date "+%B %-d, %Y - %H:%M"`, never from memory.
+   - Any follow-ups spun off into new issues, by number.
+7. Update this tracker's table row: set **Status**, and fill in the **Resolved** column with the
+   same moment. The **Reference** link needs no change — the file never moved.
+8. Do not edit an issue file you are not actively resolving.
 9. Once done, commit the work with details of what was done in the commit message. Do not add
    a co-author.
+
+## Numbering
+
+New issues take the highest `#` in the table plus one, zero-padded to three digits. Never reuse
+a number, even if an issue is deleted — gaps are fine.
+
+If two branches allocate the same number, this table will conflict on merge. Bump the issue that
+merges **second** to the next free number, renaming its file and fixing its row together.
 
 ## Status values
 
 - `Pending` — not started.
 - `In Progress` — being worked on right now.
-- `Fixed` — resolved via a code change (file renamed `fixed_*.md`).
-- `Amended` — resolved via a docs/test correction (file renamed `amended_*.md`).
-- `Won't Fix` — deliberately not resolved (file renamed `wontfix_*.md`).
+- `Fixed` — resolved via a code change.
+- `Amended` — resolved via a docs/test correction (e.g. a stale docstring corrected to match
+  intentional code behavior).
+- `Won't Fix` — deliberately not resolved; the reason is written in the file's `## Resolution`.
 
 ---
 
 ## Issues
 
-| Date | Title | Description | Reference | Status |
-|---|---|---|---|---|
+| # | Title | Description | Reference | Reported | Resolved | Status |
+|---|---|---|---|---|---|---|
 
 ---
 
