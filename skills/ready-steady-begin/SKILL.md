@@ -1,14 +1,13 @@
 ---
 name: ready-steady-begin
-description: Bootstrap a repository for the issue/feature tracker workflow — scan the codebase, write CLAUDE.md, and create issues/ and features/ with their trackers. Use when starting a new project, adopting an existing handwritten codebase, or when the user says "ready steady begin", "set this repo up", or "initialize this project".
+description: Bootstrap a repository with shared project instructions, a glossary, and issue and feature trackers. Use when starting or adopting a codebase.
 ---
 
 # Ready, Steady, Begin
 
-Set a repository up so the rest of the workflow (`/he:add-issue`, `/he:fix-issues`, `/he:add-feature`,
-`/he:implement-features`) has somewhere to write. You produce four things:
+Set a repository up for the issue and feature workflows. You produce four things:
 
-1. `CLAUDE.md` — project memory, written as an index.
+1. Project instructions in `AGENTS.md` and `CLAUDE.md`, with one maintained index.
 2. `project-language.md` — the glossary of this project's own nouns.
 3. `issues/` — with `__issue_tracker.md`.
 4. `features/` — with `__features_tracker.md`.
@@ -24,13 +23,13 @@ Before writing anything, establish where you are and what already exists:
 ```bash
 pwd && ls -la
 git rev-parse --is-inside-work-tree 2>/dev/null || echo "NOT A GIT REPO"
-ls CLAUDE.md project-language.md issues features 2>/dev/null
+ls AGENTS.md CLAUDE.md project-language.md issues features 2>/dev/null
 ```
 
 - **Not a git repo?** Stop and ask whether to `git init`. The whole workflow branches before
   every change; without git, nothing downstream works.
-- **`CLAUDE.md` already exists?** Do not overwrite it. Read it, and treat step 5 as *amending*
-  it — add any missing sections, leave existing content alone unless the user asks otherwise.
+- **Project instructions already exist?** Read them. Add missing sections in step 5 and
+  preserve the existing content.
 - **`issues/` or `features/` already exists?** This repo is already set up. Report what's
   there and ask what the user actually wants before touching anything.
 - **On the default branch?** Branch first (`setup/tracker-workflow` or similar) so the whole
@@ -82,24 +81,22 @@ Either way you need the **test command per layer**, and the install/run/migrate 
 them if there is anything to run — a command recorded and never executed is the first thing to
 be wrong.
 
-## 5. Write CLAUDE.md
+## 5. Write the shared project instructions
 
-Invoke the built-in `init` skill (via the Skill tool, `skill: "init"`) to generate the
-baseline `CLAUDE.md` from the codebase.
+Use the verified scan and user decisions to write the project index. Follow
+[the project instruction guide](references/claude-md-guide.md) and link
+`project-language.md` from the index.
 
-Then bring it up to house style — the baseline is a starting point, not the deliverable. See
-[references/claude-md-guide.md](references/claude-md-guide.md) for the required shape:
-index-not-documentation framing, the user-preference section, and numbered hard rules
-including the git workflow.
-
-Keep it short. `CLAUDE.md` is loaded into every session in this repo; anything that isn't
-worth paying for on every single turn belongs in a linked file instead.
-
-Link `project-language.md` from it in one line rather than inlining the glossary.
+- With neither file present, write the index in `AGENTS.md` and create `CLAUDE.md` with the
+  single line `@AGENTS.md`.
+- With only `AGENTS.md` present, keep it as the index and add the same Claude import.
+- With only `CLAUDE.md` present, keep it as the index and add an `AGENTS.md` that tells
+  Codex to read `CLAUDE.md`.
+- With both present, follow the repository's existing structure. Avoid duplicating rules.
 
 ## 6. Write project-language.md
 
-Invoke the `project-language` skill and follow its format. Seed the glossary from the domain
+Follow the `project-language` skill's format. Seed the glossary from the domain
 vocabulary found in step 3 — the nouns the code keeps using, not general programming concepts.
 
 On a greenfield repo there is nothing to seed from, so interview instead: ask what this project
@@ -122,7 +119,7 @@ mkdir -p issues features
 - `features/__features_tracker.md` ← [references/features-tracker-template.md](references/features-tracker-template.md)
 
 Copy them **unchanged**. These files are not documentation about the workflow — they *are*
-the workflow. `/he:fix-issues` and `/he:implement-features` are deliberately thin because they just
+the workflow. `fix-issues` and `implement-features` are deliberately thin because they just
 read the tracker and follow its "Instructions for agents" section, so anything you trim here
 silently stops happening later. Both templates ship with an empty table and a `Notes` section;
 leave those in place.
@@ -147,7 +144,7 @@ Two hard constraints:
 - **Show the user the candidate list and let them cut it before you write any files.** Do not
   file twenty issues unilaterally.
 
-For each approved finding, write an issue file exactly as `/he:add-issue` would — same sections,
+For each approved finding, write an issue file exactly as `add-issue` would — same sections,
 same naming, same tracker row (see [references/file-formats.md](references/file-formats.md)).
 Number them `001`, `002`, … in the order you file them. A single sweep shares one filing date
 across all its files; that's expected and makes the bootstrap batch obvious later.
@@ -167,7 +164,5 @@ Then tell the user, concretely:
 - The stack and test commands you recorded, and which of them you actually ran.
 - The terms in `project-language.md`, if you didn't already walk them through it.
 - How many issues you filed, if any.
-- What to run next: `/he:add-issue` or `/he:add-feature` to file work, `/he:fix-issues` or
-  `/he:implement-features` to work it.
-
-$ARGUMENTS
+- What to run next: `add-issue` or `add-feature` to file work, `fix-issues` or
+  `implement-features` to work it.

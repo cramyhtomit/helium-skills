@@ -32,10 +32,11 @@ Match what the user is asking for to the right entry point rather than improvisi
 
 | The user wants to… | Do this |
 |---|---|
-| Report something broken | `/he:add-issue` — interview, file it, don't fix it |
-| Fix something already filed | `/he:fix-issues` — the tracker's instructions are authoritative |
-| Plan new functionality | `/he:add-feature` — interview, plan it, don't build it |
-| Build something already planned | `/he:implement-features` |
+| Report something broken | `add-issue` — interview, file it, don't fix it |
+| Fix something already filed | `fix-issues` — the tracker's instructions are authoritative |
+| Plan new functionality | `add-feature` — interview, plan it, don't build it |
+| Review or respond to comments on a filed plan | `review-revise-feature` |
+| Build something already planned | `implement-features` |
 
 The producer/consumer split is deliberate: filing and doing are separate runs, so a plan gets
 written while the problem is fresh and gets executed with a clean context later.

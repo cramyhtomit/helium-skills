@@ -1,13 +1,11 @@
-# CLAUDE.md house style
+# Project instruction file house style
 
-The built-in `/init` produces a competent description of the codebase. That's the raw
-material, not the deliverable. Rework it into the shape below.
+Start from the verified codebase scan and the user's decisions.
 
 ## The governing idea: index, not documentation
 
-`CLAUDE.md` is loaded into **every** session in this repo. Every line is paid for on every
-turn, whether or not it's relevant to the task at hand. So the file's job is to make an agent
-*correct and oriented*, then point elsewhere for depth.
+Codex reads `AGENTS.md`, and Claude Code reads `CLAUDE.md`. Keep one maintained project
+index that orients the agent and links to the details it needs.
 
 Anything longer than a paragraph moves into `project_architecture/` (or `docs/`) and gets
 linked. The rule of thumb: if an agent only needs it when the work actually touches that area,
@@ -40,7 +38,7 @@ spell things out rather than compressing everything into dense technical sentenc
 
 ### Hard rules
 
-The highest-value section in the file, and the one `/init` will never produce on its own.
+Record the project constraints that an agent needs to know before making changes.
 
 A hard rule is a constraint where **violating it is destructive or silently wrong** — the
 damage isn't a failed build, it's corrupted data or a bug nobody notices for weeks. Not style

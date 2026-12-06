@@ -6,7 +6,7 @@ the linked file only when the work actually touches that area.
 
 ## What this repo is
 
-A personal Claude Code **plugin** — a set of reusable skills that carry one developer through a
+A plugin for Codex and Claude Code with reusable skills that carry one developer through a
 normal software development life cycle: file the work, plan it, build it test-first, review it,
 ship it. The skills are the product. Nothing here is application code.
 
@@ -46,7 +46,9 @@ one plugin named **`he`**:
 /plugin install he@helium-skills
 ```
 
-Skills are then invoked as `/he:add-issue`, `/he:fix-issues`, and so on. Auto-firing skills
+Claude Code invokes skills as `/he:add-issue`, `/he:fix-issues`, and so on. Codex loads the
+same skill bodies through its own marketplace and uses the `$` selector. See
+[installation](README.md#install). Auto-firing skills
 (`tracker-conventions` and the two guards) are never typed — they load themselves from their
 `description`.
 
@@ -64,8 +66,8 @@ expected: this file is *this repo's* memory, not something installers should rec
 
 During development the skills are also symlinked into `~/.claude/skills/`, which is why hard
 rule 1 exists. Symlinked skills carry **no** `he:` prefix — the same skill is `/he:add-issue`
-installed and `/add-issue` symlinked. Skill bodies are written with the prefix, because that is
-what everyone who installs this gets.
+installed and `/add-issue` symlinked. Skill bodies refer to skills by name so both
+clients can use the same instructions.
 
 ```bash
 for s in skills/*/; do ln -sfn "$PWD/$s" ~/.claude/skills/; done
@@ -145,7 +147,7 @@ visual the item carries an honest verification plan instead of a pretend test.
 
 ## Not built yet
 
-The eleven skills now cover the whole loop — bootstrap → file → work → review → deploy — and the
+The skills cover the whole loop — bootstrap → file → work → review → deploy — and the
 plugin is installable. Remaining work is tracked in this repo's own `features/` and `issues/`
 rather than listed here, so this section does not have to be kept in sync with a tracker that
 already exists.

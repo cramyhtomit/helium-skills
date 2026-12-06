@@ -63,7 +63,7 @@ on `null` just as hard as on a missing field.
 
 - **Web client** — fix it in the same commit. It ships together, so a split leaves a window
   where main is broken.
-- **Mobile client** — file it with `/he:add-issue` or `/he:add-feature`, and note the dependency in the
+- **Mobile client** — file it with `add-issue` or `add-feature`, and note the dependency in the
   item. Do not ship the API change until the additive path is in place, or you have shipped the
   outage yourself.
 - **A change the user asked for that breaks a shipped app** — say so once, plainly, with the
@@ -75,5 +75,5 @@ on `null` just as hard as on a missing field.
 - The OpenAPI schema regenerated, and any client types regenerated from it.
 - A test asserting the response shape, not only the status code. `assert r.status_code == 200`
   passes happily while the body is wrong.
-- Contract changes named in the commit message, so `/he:review-branch` and the next reader can
+- Contract changes named in the commit message, so `review-branch` and the next reader can
   see them without diffing the models.

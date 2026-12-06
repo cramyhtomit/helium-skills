@@ -1,0 +1,6 @@
+{
+  "name": "he",
+  "version": "0.2.0",
+  "description": "Track, plan, review, build, and ship software using Markdown files in your repository.",
+  "skills": "./skills/"
+}

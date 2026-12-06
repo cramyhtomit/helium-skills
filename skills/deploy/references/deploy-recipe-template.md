@@ -9,7 +9,7 @@ has to interpret at 2am.
 ```markdown
 # Deploy
 
-How this project gets released. `/he:deploy` reads this file and follows it exactly, so anything
+How this project gets released. `deploy` reads this file and follows it exactly, so anything
 wrong here is wrong in production.
 
 ## Target — production
@@ -78,7 +78,7 @@ Then re-run the health check to prove the rollback worked.
 - **The health check must fail on a bad deploy.** A check that hits `/` and accepts any response
   passes while the API is returning 500s. Prefer an endpoint that touches the database.
 - **The deploy log is append-only** and the last successful row is the rollback target. Rows get
-  added by `/he:deploy` after each run, including failed ones — a failed deploy that left no
+  added by `deploy` after each run, including failed ones — a failed deploy that left no
   trace is the one that gets repeated.
 - **Secrets are referenced, never copied.** The path to the env file on the host belongs here.
   Its contents do not, and neither does anything from it.

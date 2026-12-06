@@ -91,9 +91,7 @@ State one of two things plainly:
 - **Blocked** — with a numbered list, most serious first, each naming a file and line.
 
 Findings that are real but not blocking do not belong in the verdict paragraph where they will be
-lost. File them with `/he:add-issue` so they survive the merge.
+lost. File them with `add-issue` so they survive the merge.
 
 Fix nothing on your own initiative. Show the list, let the user pick what to fix now, and fix
 only that.
-
-$ARGUMENTS

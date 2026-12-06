@@ -23,7 +23,7 @@ If the user's message already names an issue, skip the list and go straight to r
 issue's file.
 
 If `issues/__issue_tracker.md` doesn't exist, this repo hasn't been set up yet — tell the user
-to run `/he:ready-steady-begin` first, and stop.
+to run `ready-steady-begin` first, and stop.
 
 ## Closing out
 
@@ -38,5 +38,3 @@ to run `/he:ready-steady-begin` first, and stop.
 
 Anything you discover along the way that isn't this issue gets filed as its own issue, not
 folded in silently. Note the spin-off in the `## Resolution` section.
-
-$ARGUMENTS
