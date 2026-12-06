@@ -66,12 +66,10 @@ getting it wrong would cause a real mistake; leave it out otherwise.
 
 ## Where it comes from
 
-`/he:ready-steady-begin` seeds this file during its scan of an existing codebase, from the nouns
+`ready-steady-begin` seeds this file during its scan of an existing codebase, from the nouns
 the code actually keeps using. That first draft is a proposal — it was written by reading code,
 not by knowing the business — so walk the user through it and let them correct it. Their
 corrections are the valuable part.
 
 Link it from `CLAUDE.md` with one line rather than inlining the glossary, so it costs a pointer
 per turn instead of the whole file.
-
-$ARGUMENTS

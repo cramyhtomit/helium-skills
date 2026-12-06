@@ -85,10 +85,8 @@ Commit it. The log is what the next deploy reads to find its rollback target.
 
 ## After a bad deploy
 
-File what went wrong as an issue with `/he:add-issue`, whether or not the rollback saved it. A
+File what went wrong as an issue with `add-issue`, whether or not the rollback saved it. A
 deploy failure that only exists in a chat log teaches nobody, and the same recipe will fail the
 same way next month.
 
 If the recipe itself was wrong, fixing `deploy.md` is part of that issue, not a separate errand.
-
-$ARGUMENTS

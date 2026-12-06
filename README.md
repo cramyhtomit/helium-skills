@@ -1,24 +1,17 @@
 # helium-skills
 
-A workflow for working a codebase with Claude Code — whether it's a brand-new project or a
-handwritten one being adopted. Issues and features are tracked **in the repo itself**, as
-markdown files, with no external tracker.
-
-Installed as a plugin named `he`, so every command below is typed as `/he:add-issue`,
-`/he:fix-issues`, and so on.
+A workflow for working on a codebase with Codex or Claude Code. Issues and features are
+tracked as Markdown files in the project repository.
 
 ## The idea
 
 Filing work and doing work are separate runs.
 
 ```
-/he:ready-steady-begin  ← once per repo: CLAUDE.md, project-language.md, issues/, features/
-
-  /he:add-issue    ─────►  issues/<NNN>_<slug>.md    ─────►  /he:fix-issues
-  /he:add-feature  ─────►  features/<NNN>_<slug>.md  ─────►  /he:implement-features
-     (producer)                (the record)                     (consumer)
-
-                          /he:review-branch  ──►  merge by hand  ──►  /he:deploy
+ready-steady-begin  → project instructions, glossary, and trackers
+add-issue           → issue file → fix-issues
+add-feature         → plan file → review-revise-feature → approve → implement-features
+review-branch       → merge by hand → deploy
 ```
 
 The producer interviews you while the problem is fresh and writes a file concrete enough to
@@ -32,17 +25,23 @@ agent that never loaded any of these skills.
 
 ## Skills
 
-**User-invoked** — type the slash command:
+Select the skill with `$` in Codex or use the plugin slash command in Claude Code.
 
-| Command | Does |
-|---|---|
-| `/he:ready-steady-begin` | Bootstraps a repo: scans it, settles the stack, writes `CLAUDE.md` via `/init`, seeds `project-language.md`, creates `issues/` and `features/` with trackers. On an existing codebase, also audits it and offers to file what it finds. Run once. |
-| `/he:add-issue` | Interviews you about a bug, verifies it against the code, files it. Does not fix it. |
-| `/he:fix-issues` | Shows open issues, you pick one, it fixes and closes it out. |
-| `/he:add-feature` | Interviews you about a feature, branches, files the plan. Does not build it. |
-| `/he:implement-features` | Shows planned features, you pick one, it builds and closes it out. |
-| `/he:review-branch` | Reviews a branch against the item it claims to close, checks the conventions held, and gives a merge-or-block verdict. Never merges. |
-| `/he:deploy` | Records a project's deploy recipe in `deploy.md` the first time, then runs it: release, health check, roll back if the check fails, log the result. |
+| Codex skill | Claude Code command | Does |
+|---|---|---|
+| `$ready-steady-begin` | `/he:ready-steady-begin` | Sets up project instructions, a glossary, and trackers. Run once per project. |
+| `$add-issue` | `/he:add-issue` | Verifies and files a bug report. |
+| `$fix-issues` | `/he:fix-issues` | Fixes the issue you select and updates the tracker. |
+| `$add-feature` | `/he:add-feature` | Challenges your idea one decision at a time and files the plan after you confirm the recap. |
+| `$review-revise-feature` | `/he:review-revise-feature` | Works through inline comments and returns the revised plan for approval. |
+| `$implement-features` | `/he:implement-features` | Builds the selected plan once comments are resolved and you approve it. |
+| `$review-branch` | `/he:review-branch` | Reviews the branch against the work item and gives a merge-or-block verdict. |
+| `$deploy` | `/he:deploy` | Records and runs the project's deploy and rollback recipe. |
+
+To comment on a plan, add a line such as `** Can we reuse the existing export?`
+under the relevant text. Run `review-revise-feature` with the feature number after each
+round of comments. When you're happy with it, invoke `implement-features` and say
+“I approve the latest plan for feature 002. Build it.”
 
 **Agent-invoked** — fires on its own:
 
@@ -55,23 +54,27 @@ agent that never loaded any of these skills.
 
 ## Install
 
+### Codex
+
+```bash
+codex plugin marketplace add cramyhtomit/helium-skills
+codex plugin add he@helium-skills
+```
+
+Open Codex in the project you want to work on. Type `$` and select the Helium skill.
+
+### Claude Code
+
 ```
 /plugin marketplace add cramyhtomit/helium-skills
 /plugin install he@helium-skills
 ```
 
-Then run `/he:ready-steady-begin` in a repo you want to work this way.
+Run `ready-steady-begin` in a project that needs Helium's trackers.
 
-**Developing on it instead?** Symlink the skills so edits take effect immediately, in every
-project:
-
-```bash
-mkdir -p ~/.claude/skills
-for s in skills/*/; do ln -sfn "$PWD/$s" ~/.claude/skills/; done
-```
-
-To remove one: `rm ~/.claude/skills/<name>`. Note that a symlinked skill is live everywhere the
-moment you save it, half-finished included.
+**Testing a local checkout?** Run `codex plugin marketplace add /path/to/helium-skills`
+and install `he@helium-skills`, or launch Claude Code with
+`claude --plugin-dir /path/to/helium-skills`.
 
 ## Conventions these skills enforce
 
@@ -93,6 +96,8 @@ moment you save it, half-finished included.
 .claude-plugin/
 ├── plugin.json           # the plugin: name "he", source is the repo root
 └── marketplace.json      # the marketplace: name "helium-skills"
+.codex-plugin/plugin.json          # Codex manifest
+.agents/plugins/marketplace.json  # Codex marketplace
 
 skills/
 ├── ready-steady-begin/
@@ -110,6 +115,7 @@ skills/
 ├── review-branch/SKILL.md
 ├── add-issue/SKILL.md
 ├── add-feature/SKILL.md
+├── review-revise-feature/SKILL.md
 ├── fix-issues/SKILL.md
 ├── implement-features/SKILL.md
 ├── tracker-conventions/SKILL.md

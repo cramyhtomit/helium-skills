@@ -12,6 +12,8 @@ themselves never carry a status. If the two ever disagree, this table wins.
 1. **Ask the user which feature to work on before starting.** Don't pick one from the table
    yourself — show the list (or a summary of it) and wait for the user to choose.
 2. Read the full `.md` file for the chosen feature for details.
+   If its Legend defines user comments, resolve them through `review-revise-feature`
+   and get the user's explicit approval of the latest plan before implementation.
 3. Before working a feature, branch off the current branch — do not work directly on it.
 4. Do the implementation described in the feature, following its `## TDD Approach (Red-Green)`
    section as written — the failing test comes first.
@@ -25,7 +27,7 @@ themselves never carry a status. If the two ever disagree, this table wins.
    - Any follow-ups spun off into new features or issues, by number.
 7. Update this tracker's table row: set **Status**, and fill in the **Built** column with the
    same moment. The **Reference** link needs no change — the file never moved.
-8. Do not edit a feature file you are not actively resolving.
+8. Limit edits to the selected feature while reviewing or implementing it.
 9. Once done, commit the work with details of what was done in the commit message. Do not add
    a co-author.
 
@@ -54,6 +56,7 @@ that merges **second** to the next free number, renaming its file and fixing its
 | # | Title | Description | Reference | Planned | Built | Status |
 |---|---|---|---|---|---|---|
 | 001 | GitHub Actions deploy | Move the release from a laptop over ssh to a workflow, keeping `deploy.md` as the source of truth and rollback runnable by hand | [001_github-actions-deploy.md](001_github-actions-deploy.md) | August 15, 2026 - 11:11 | | Planned |
+| 002 | Codex support and feature plan review | Share the Helium workflows across Codex and Claude Code and add inline plan review and approval | [002_codex-plan-review.md](002_codex-plan-review.md) | December 6, 2026 - 11:10 | | In Progress |
 
 ---
 

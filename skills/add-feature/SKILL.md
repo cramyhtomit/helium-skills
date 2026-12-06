@@ -1,42 +1,34 @@
 ---
 name: add-feature
-description: Interview the user about a new feature, then write features/<NNN>_<slug>.md and register it in the tracker. Use when the user wants new functionality planned and filed rather than built right now.
+description: Challenge a new feature idea with the user, then file the confirmed plan in the feature tracker.
 ---
 
 # Add feature
 
-You are creating a **new** feature plan file in `features/`. This is the producer side of the
-pipeline — `/he:implement-features` later consumes what you write here. Do not implement anything
-in this skill; you are only interviewing, planning, and filing.
+Use the user's request to interview, plan, and file a new feature in `features/`.
 
-If `features/__features_tracker.md` doesn't exist, this repo hasn't been set up yet — tell the
-user to run `/he:ready-steady-begin` first, and stop.
+If `features/__features_tracker.md` is missing, direct the user to the `ready-steady-begin`
+skill. Read the tracker and project guidance in `AGENTS.md` or `CLAUDE.md`.
 
-## 1. Interview the user — relentlessly, one question at a time
+## 1. Challenge the idea before filing
 
-Start from `$ARGUMENTS` (the user's initial feature idea — may be sparse or empty). Ask
-clarifying questions **one at a time**, freeform, not as a fixed checklist. Keep going until
-you could write an unambiguous plan without guessing — don't stop after one round if real
-ambiguity remains. At minimum you need to know, by the end:
+Read the relevant code, docs, and `project-language.md` when present. Verify facts yourself.
+Even if the idea sounds complete, raise a concrete challenge grounded in the project. Probe a
+failure case, a simpler approach, or a conflict with an existing rule, term, or workflow.
 
-- **Purpose** — what problem this solves and for whom, in plain terms.
-- **Scope** — what's explicitly in and explicitly out.
-- **Approach** — the layout of the implementation (files/modules touched, rough sequence).
-  Read the code to ground this; a plan that names the wrong files wastes the build run.
-- **Test strategy** — what a red-green TDD pass looks like: what test(s) should fail first,
-  what makes them pass, what's out of scope for tests.
+Ask one decision at a time. Explain the trade-off, give your recommendation, and wait for the
+answer before asking what depends on it. Push back on vague answers with specific examples.
+Settle the goal and users, what is in and out of scope, the implementation and edge cases,
+and what the first failing test should prove.
 
-Push back on vague answers instead of filling the gaps yourself. If an answer puts a hard rule
-from `CLAUDE.md` at stake, surface that now, not after the file is written.
-
-Do not write anything to disk during the interview.
+Recap the proposal in chat and ask explicitly whether it is ready to file. Wait for the
+user's confirmation in a separate reply. If the proposal changes, resolve the affected
+decisions and confirm the new recap. Keep the interview read-only until then.
 
 ## 2. Branch first
 
-Once the interview gives you enough to write the plan, **branch off the current branch** (not
-necessarily `main` — just get a rollback checkpoint before touching anything). Propose a
-branch name derived from the feature title (e.g. `feature/<feature-slug>`) and confirm it with
-the user before creating it.
+Include a branch name derived from the feature title in the recap. After confirmation, branch
+off the current branch before writing, or reuse the feature branch if it already exists.
 
 ## 3. Get the number and the date
 
@@ -63,6 +55,10 @@ Slug the feature title into `<feature-slug>` (kebab-case, matching existing file
 ## Purpose
 <what problem this solves, for whom, why now>
 
+## Legend
+Start a new line with `**` followed by a space to leave a user comment below the relevant text.
+Example `** Can we reuse the existing export?`
+
 ## Plan
 <the laid-out plan — what changes, where, in what order>
 
@@ -75,8 +71,9 @@ Slug the feature title into `<feature-slug>` (kebab-case, matching existing file
 3. <any refactor step, and what stays covered>
 ```
 
-Keep it concrete. This file is what a future `/he:implement-features` run reads cold, without
-this conversation's context — if it would have to guess at anything, it isn't finished.
+Define agreed new or disputed terms in the plan and link the glossary where relevant. For
+consequential decisions, record the alternative considered and why the chosen approach won.
+Write enough detail for the implementation skill to pick up the plan in a fresh session.
 
 Do not add a status field. The tracker owns status; a copy here is a second truth that drifts.
 
@@ -96,7 +93,6 @@ feature is in the commit message. **Do not add a co-author.**
 
 ## 7. Stop here
 
-Do not begin implementing the feature. Tell the user the plan file and branch name, and that
-running `/he:implement-features` later will pick it up.
-
-$ARGUMENTS
+Share the plan file and branch. Point the user to the comment format in the Legend and the
+`review-revise-feature` skill. After they approve the latest plan, they can invoke
+`implement-features`.

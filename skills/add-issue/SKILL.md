@@ -1,20 +1,20 @@
 ---
 name: add-issue
-description: Interview the user about a new issue, then write issues/<NNN>_<slug>.md and register it in the tracker. Use when the user reports a bug, defect, regression, or something broken they want filed rather than fixed right now.
+description: Interview the user about a bug or regression, then file a numbered issue in the tracker when they want to record it for later.
 ---
 
 # Add issue
 
 You are creating a **new** issue file in `issues/`. This is the producer side of the pipeline
-— `/he:fix-issues` later consumes what you write here. Do not fix anything in this skill; you are
+— `fix-issues` later consumes what you write here. Do not fix anything in this skill; you are
 only interviewing, documenting, and filing.
 
 If `issues/__issue_tracker.md` doesn't exist, this repo hasn't been set up yet — tell the user
-to run `/he:ready-steady-begin` first, and stop.
+to run `ready-steady-begin` first, and stop.
 
 ## 1. Interview the user — relentlessly, one question at a time
 
-Start from `$ARGUMENTS` (the user's initial issue report — may be sparse or empty, e.g. a
+Start from the user's report (which may be sparse or empty, e.g. a
 stack trace, a hunch, or a one-line complaint). Ask clarifying questions **one at a time**,
 freeform, not as a fixed checklist. Keep going until you could write an unambiguous issue file
 without guessing — don't stop after one round if real ambiguity remains. At minimum you need
@@ -31,7 +31,7 @@ to know, by the end:
   before an agent should touch it (e.g. deleting something that might be run by hand).
 
 Push back on vague answers instead of filling the gaps yourself. If an answer puts a hard rule
-from `CLAUDE.md` at stake, surface that now, not after the file is written.
+from the project instructions at stake, surface that now, not after the file is written.
 
 Do not write anything to disk during the interview.
 
@@ -85,7 +85,7 @@ judgment call from the user before an agent should act — otherwise omit it>
 3. <any refactor step, and what stays covered>
 ```
 
-Keep it concrete. This file is what a future `/he:fix-issues` run reads cold, without this
+Keep it concrete. This file is what a future `fix-issues` run reads cold, without this
 conversation's context — if it would have to guess at anything, it isn't finished.
 
 Do not add a status field. The tracker owns status; a copy here is a second truth that drifts.
@@ -107,6 +107,4 @@ what the issue is in the commit message. **Do not add a co-author.**
 ## 7. Stop here
 
 Do not begin fixing the issue. Tell the user the issue file name, and that running
-`/he:fix-issues` later will pick it up.
-
-$ARGUMENTS
+`fix-issues` later will pick it up.

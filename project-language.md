@@ -1,6 +1,6 @@
 # Project Language
 
-This project is a Claude Code plugin whose skills carry one developer through a software
+This project is a Codex and Claude Code plugin whose skills carry one developer through a software
 development life cycle: file the work, plan it, build it test-first, review it, ship it.
 
 ## Terms

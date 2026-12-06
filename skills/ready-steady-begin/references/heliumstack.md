@@ -1,6 +1,6 @@
 # HeliumStack
 
-A named default stack, so `/he:ready-steady-begin` can open the stack question with a concrete
+A named default stack, so `ready-steady-begin` can open the stack question with a concrete
 proposal instead of interviewing from zero.
 
 **It is a suggestion, never an assumption.** Offer it, let the user take it, replace it, or
@@ -36,7 +36,7 @@ writes plausible code that doesn't run here.
   image tag. Record the one currently running before replacing it.
 - **VPS over `ssh`** — there is no platform doing health checks or automatic rollback for you.
   Both belong in the project's `deploy.md`, written by hand. GitHub Actions is wanted here and
-  not yet built; until it is, deploys are a person running `/he:deploy`.
+  not yet built; until it is, deploys are a person running `deploy`.
 
 ## Using this in the interview
 

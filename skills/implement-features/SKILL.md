@@ -13,9 +13,14 @@ Follow its "Instructions for agents working a feature" section exactly, in order
 1. Show the user the list of `Planned`/`In Progress` features from the tracker table (title
    plus one-line description is enough) and ask which one to work on. **Do not pick one
    yourself.**
-2. Once chosen, read that feature's full `.md` file before doing anything else. Follow its
-   `## TDD Approach (Red-Green)` section as written — the failing test comes first.
-3. Follow the rest of the tracker's instructions — branch first, build, append a `## Resolution`
+2. Once chosen, read the feature's full `.md` file. For plans with a `## Legend` defining user
+   comments, check for unresolved lines beginning with `**` followed by a space outside code
+   blocks. If any remain, direct the user to `review-revise-feature` and stop. Before branching
+   or building, get explicit approval of the latest plan. The user can give approval in the
+   same message that requests implementation. Older plans without this Legend follow the
+   existing tracker workflow.
+3. Follow the rest of the tracker's instructions — branch first, follow the plan's red-green
+   test approach, build, append a `## Resolution`
    section to the feature file, update the tracker row's status and `Built` date, commit with no
    co-author.
 
@@ -23,7 +28,7 @@ If the user's message already names a feature, skip the list and go straight to 
 feature's file.
 
 If `features/__features_tracker.md` doesn't exist, this repo hasn't been set up yet — tell the
-user to run `/he:ready-steady-begin` first, and stop.
+user to run the `ready-steady-begin` skill first, and stop.
 
 ## When the plan turns out to be wrong
 
@@ -50,5 +55,3 @@ merge; check what has landed since the `## Date Planned` timestamp.
 
 Scope discovered along the way gets filed as its own feature or issue, not folded in silently.
 Note the spin-off in the `## Resolution` section.
-
-$ARGUMENTS

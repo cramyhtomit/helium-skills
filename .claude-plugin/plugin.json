@@ -1,6 +1,6 @@
 {
   "name": "he",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A full software development life cycle in skills: bootstrap a repo, file work as issues and features, build it test-first, review the branch, deploy it. Work is tracked in the repo itself as markdown, with no external tracker.",
   "author": {
     "name": "Marc Timothy Ronquillo",
